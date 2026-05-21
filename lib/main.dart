@@ -6,23 +6,15 @@ import 'page/login_page.dart';
 import 'page/home_page.dart';
 
 void main() async {
-  // 1. Memastikan seluruh binding widget Flutter telah siap sebelum menjalankan kode async
   WidgetsFlutterBinding.ensureInitialized();
   
-  // 2. Inisialisasi Hive untuk penyimpanan lokal data di device
   await Hive.initFlutter();
-  
-  // 3. Registrasi Adapter yang telah digenerate (dari file meal_model.g.dart)
   Hive.registerAdapter(MealModelAdapter());
-  
-  // 4. Membuka Box Hive khusus untuk menampung data makanan favorit
   await Hive.openBox<MealModel>('favorites');
 
-  // 5. Cek status session login user dari SharedPreferences
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final bool isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
 
-  // 6. Jalankan aplikasi dengan membawa status login
   runApp(MyApp(isLoggedIn: isLoggedIn));
 }
 
@@ -44,9 +36,6 @@ class MyApp extends StatelessWidget {
           elevation: 2,
         ),
       ),
-      // LOGIKA NAVIGASI AWAL: 
-      // Jika status 'isLoggedIn' bernilai true, user otomatis langsung ke HomePage.
-      // Jika false, user diwajibkan melewati LoginPage terlebih dahulu.
       home: isLoggedIn ? const HomePage() : const LoginPage(),
     );
   }

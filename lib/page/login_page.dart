@@ -28,7 +28,6 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    // Validasi Login
     if (password == _nim) {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       await prefs.setString('username', username);
@@ -169,7 +168,6 @@ class _LoginPageState extends State<LoginPage> {
 
                   const SizedBox(height: 30),
 
-                  // BUTTON
                   SizedBox(
                     height: 56,
                     child: ElevatedButton(
